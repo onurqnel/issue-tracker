@@ -1,11 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
-
-const createIssueSchema = z.object({
-  title: z.string().min(1).max(255),
-  description: z.string().min(1),
-});
+import { validationSchema } from "../../validationSchema";
 
 export async function GET() {
   const issues = await prisma.issue.findMany();
@@ -14,19 +10,19 @@ export async function GET() {
 
 export async function POST(request: NextRequest) {
   const body = await request.json();
-  const validation = createIssueSchema.safeParse(body);
+  const validation = validationSchema.safeParse(body);
   if (!validation.success) {
     return NextResponse.json(
-      { error: validation.error.message },
+      { error: z.flattenError(validation.error).fieldErrors },
       { status: 400 },
     );
+  } else {
+    const newIssue = await prisma.issue.create({
+      data: {
+        title: body.title,
+        description: body.description,
+      },
+    });
+    return NextResponse.json(newIssue, { status: 201 });
   }
-
-  const newIssue = await prisma.issue.create({
-    data: {
-      title: body.title,
-      description: body.description,
-    },
-  });
-  return NextResponse.json(newIssue, { status: 201 });
 }
