@@ -1,20 +1,15 @@
-import { Button } from "@radix-ui/themes";
-import Link from "next/link";
+import Link from "@/app/components/Link";
+import StatusBadge from "@/app/components/StatusBadge";
 import { prisma } from "@/lib/prisma";
 import { Table } from "@radix-ui/themes";
-import StatusBadge from "@/app/components/StatusBadge";
+import NewIssueButton from "./new/NewIssueButton";
 
 const IssuesPage = async () => {
   const issues = await prisma.issue.findMany();
 
   return (
     <div>
-      <div className="mb-5">
-        <Button>
-          <Link href="/issues/new">New Issue</Link>
-        </Button>
-      </div>
-
+      <NewIssueButton />
       <Table.Root variant="surface">
         <Table.Header>
           <Table.Row>
@@ -31,7 +26,7 @@ const IssuesPage = async () => {
           {issues.map((issue) => (
             <Table.Row key={issue.id}>
               <Table.Cell>
-                {issue.title}
+                <Link href={`/issues/${issue.id}`}>{issue.title}</Link>
                 <div className="block md:hidden">
                   <StatusBadge status={issue.status} />
                 </div>
