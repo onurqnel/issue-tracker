@@ -19,8 +19,8 @@ export async function POST(request: NextRequest) {
   } else {
     const newIssue = await prisma.issue.create({
       data: {
-        title: body.title,
-        description: body.description,
+        title: validation.data.title,
+        description: validation.data.description,
       },
     });
     return NextResponse.json(newIssue, { status: 201 });
