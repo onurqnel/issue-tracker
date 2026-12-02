@@ -22,14 +22,6 @@ A full-stack issue tracker: create, browse, and edit issues written in Markdown,
 | Tooling    | ESLint 9 (flat config), Prettier, Docker Compose for local Postgres     |
 
 
-## My role
-
-Solo project: I designed and built everything — data model, API, UI, and tooling — and the commit history (~30 incremental commits) reflects how it was built.
-
-## Roadmap
-
-Status changes from the UI, delete, filtering/sorting/pagination, authentication and assignees, automated tests, and a hosted demo.
-
 ## License
 
 [MIT](LICENSE)
