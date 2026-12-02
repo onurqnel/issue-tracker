@@ -6,8 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
-    "postinstall": "prisma generate"
+    "lint": "eslint .",
+    "postinstall": "prisma generate",
+    "format": "prettier --write .",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
@@ -22,7 +24,6 @@
     "autoprefixer": "10.4.24",
     "axios": "^1.13.4",
     "classnames": "^2.5.1",
-    "delay": "^7.0.0",
     "eslint": "9.39.2",
     "eslint-config-next": "16.1.6",
     "next": "16.1.6",
@@ -42,10 +43,14 @@
   "devDependencies": {
     "@tailwindcss/postcss": "^4.1.18",
     "@tailwindcss/typography": "^0.5.19",
-    "@types/pg": "^8.16.0"
+    "@types/pg": "^8.16.0",
+    "prettier": "^3.10.1"
   },
   "overrides": {
     "lodash": ">=4.17.23",
     "hono": ">4.11.6"
+  },
+  "engines": {
+    "node": ">=20.19"
   }
 }
