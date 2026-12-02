@@ -2,14 +2,6 @@
 
 A full-stack issue tracker: create, browse, and edit issues written in Markdown, with a typed API and a PostgreSQL database behind it.
 
-![Issues list](docs/screenshots/issues-list.png)
-
-|                    Issue detail                    |        Edit with live Markdown preview         |
-| :------------------------------------------------: | :--------------------------------------------: |
-| ![Issue detail](docs/screenshots/issue-detail.png) | ![Edit issue](docs/screenshots/issue-edit.png) |
-
-> **Live demo:** _not deployed yet_ — run it locally in about two minutes (see [Getting started](#getting-started)).
-
 ## What it does
 
 - Create issues with a title and a Markdown description (live split-pane editor)
